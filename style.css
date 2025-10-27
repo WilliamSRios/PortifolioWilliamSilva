@@ -1,0 +1,382 @@
+:root {
+  --bg-dark: #0d0d0d;
+  --bg-light: #f5f5f5;
+  --text-dark: #fff;
+  --text-light: #111;
+  --led: #e30000;
+}
+
+/* Reset básico */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Navbar fixa */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #540000ae;
+  padding: 15px 0;
+  z-index: 1000;
+}
+
+.nav-centralizada {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-centralizada li a,
+.nav-centralizada li button {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  font-weight: bold;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;  
+}
+
+.nav-centralizada li a:hover {
+  color: #ff0000d3;
+}
+
+/* Compensar espaço da navbar fixa */
+.hero, .sobre, .projetos, .forms-container {
+  padding-top: 80px;
+}
+
+/* Seção Sobre */
+.sobre {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.sobre-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.sobre-container .foto-container img {
+  width: 220px;
+  height: auto;
+  border-radius: 50%;
+  border: 3px #ffffff;
+}
+
+.texto-sobre {
+  max-width: 600px;
+  text-align: justify;
+  line-height: 1.6;
+}
+
+
+/* Texto centralizado abaixo */
+.footer {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.btn-led {
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: var(--led);
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px var(--led);
+  transition: transform 0.3s;
+}
+
+.btn-led:hover {
+  transform: scale(1.1);
+}
+
+/* Sobre */
+.sobre, .projetos, .form-section {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.sobre-container {
+  display: flex;
+  flex-wrap: wrap; /* permite responsividade em telas menores */
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 40px 20px;
+}
+
+/* Texto */
+.texto-sobre {
+  max-width: 600px;
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Ajuste da foto para manter responsividade */
+.foto-container {
+  flex: 0 0 auto;
+}
+
+.minha-foto {
+  width: clamp(150px, 25vw, 220px);
+  height: clamp(150px, 25vw, 220px);
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--led);
+  box-shadow: 0 0 25px var(--led), 0 0 50px rgba(255, 0, 0, 0.3);
+  animation: ledGlow 2.5s infinite alternate;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.minha-foto:hover {
+  transform: scale(1.08) rotate(2deg);
+  box-shadow: 0 0 40px var(--led), 0 0 60px rgba(105, 0, 0, 0.5);
+}
+
+@keyframes ledGlow {
+  0% { box-shadow: 0 0 15px var(--led), 0 0 30px rgba(255, 0, 0, 0.3); }
+  100% { box-shadow: 0 0 40px var(--led), 0 0 60px rgba(255, 0, 0, 0.5); }
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 768px) {
+  .sobre-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .texto-sobre {
+    text-align: center;
+  }
+}
+
+/* Animação LED suave */
+@keyframes ledGlow {
+  0% {
+    box-shadow: 0 0 15px var(--led), 0 0 30px rgba(255, 0, 0, 0.122);
+  }
+  100% {
+    box-shadow: 0 0 40px var(--led), 0 0 60px rgba(255, 0, 0, 0.208);
+  }
+}
+
+/* Projetos */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.card img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+.forms-container {
+  display: flex;
+  flex-wrap: wrap; /* permite quebra em telas menores */
+  justify-content: center;
+  gap: 50px;
+  padding: 60px 20px;
+}
+
+/* Card com hover LED e parallax simples */
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  perspective: 1000px; /* para efeito 3D leve */
+}
+
+.card:hover {
+  transform: translateY(-10px) rotateX(3deg) rotateY(3deg);
+  box-shadow: 0 0 25px var(--led), 0 0 50px rgba(255, 0, 0, 0.2);
+}
+
+/* Cada formulário */
+.form-box {
+  flex: 1 1 400px; /* ocupa no mínimo 400px, mas cresce se possível */
+  max-width: 450px;
+  background: rgba(255,255,255,0.05);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+  text-align: center;
+}
+
+/* Inputs e botões */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea, button {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+}
+
+button {
+  background: var(--led);
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--led);
+}
+
+/* Botões LED */
+.btn-led, .btn-download {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 20px var(--led);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: inline-block;
+  text-decoration: none;
+  color: #000;
+}
+
+.btn-led:hover, .btn-download:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px var(--led);
+}
+
+/* Dark/Light mode avançado */
+body.light {
+  --bg-dark: #f5f5f5;
+  --bg-light: #0d0d0d;
+  --text-dark: #111;
+  --text-light: #fff;
+  --led: #be0202; /* LED dourado no light mode */
+}
+
+body.dark {
+  --bg-dark: #0d0d0d;
+  --bg-light: #f5f5f5;
+  --text-dark: #fff;
+  --text-light: #111;
+  --led: #00ffe0; /* LED ciano no dark mode */
+}
+
+footer {
+  background: rgba(255,255,255,0.05);
+  padding: 25px 20px;
+}
+
+.footer-container {
+  max-width: 1000px;
+  margin: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+
+@keyframes pulseLogo {
+  0% { transform: scale(1); filter: drop-shadow(0 0 5px var(--led)); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 15px var(--led)); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 5px var(--led)); }
+}
+
+/* Vídeo de fundo */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* garante que preencha a tela sem distorcer */
+  z-index: -1; /* conteúdo fica acima do vídeo */
+  opacity: 0.7; /* ajusta transparência para legibilidade */
+  filter: hue-rotate(-900deg) saturate(2) brightness(0.9);
+}
+
+/* Container dos ícones */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+/* Estilo dos ícones */
+.social-icons a {
+  font-size: 1.8rem;
+  color: var(--led);
+  transition: transform 0.3s, color 0.3s, text-shadow 0.3s;
+}
+
+/* Efeitos ao passar o mouse */
+.social-icons a:hover {
+  transform: scale(1.2);
+  text-shadow: 0 0 10px var(--led), 0 0 20px var(--led);
+}
+
+/* Cores específicas */
+.insta:hover { color: #E1306C; }   /* Instagram */
+.linkedin:hover { color: #0A66C2; } /* LinkedIn */
+.github:hover { color: #fff; }     /* GitHub */
+
+footer {
+  background-color: #111;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+}
+
+footer .social-links {
+  margin-bottom: 10px;
+}
+
+footer .social-links a img {
+  width: 32px;
+  height: 32px;
+  margin: 0 10px;
+  transition: transform 0.3s;
+}
+
+footer .social-links a img:hover {
+  transform: scale(1.2);
+}

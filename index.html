@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio - William Silva</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <ul class="nav-centralizada">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#forms">Cadastro</a></li>
+        <li><a href="#forms">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- apresentação -->
+  <section class="hero">
+    <h1>Bem-vindo ao meu Portfólio</h1>
+    <p>Desenvolvimento Web | Design Gráfico | Microinterações</p>
+    <button class="btn-led">Ver Projetos</button>
+    <a href="docs/William Silva Rios - Currículo.pdf" download class="btn-led btn-download">Baixar Curriculo</a>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="sobre">
+    <h2>Sobre Mim e Minhas Especialidades</h2>
+    <div class="sobre-container">
+      <!-- Foto -->
+      <div class="foto-container">
+        <img src="img/williamoat.jpg" alt="Foto de William Silva" class="minha-foto">
+      </div>
+      <!-- Texto -->
+      <div class="texto-sobre">
+        <p>Olá, meu nome é <strong>William Silva</strong> profissional apaixonado por tecnologia e design, com foco em <strong>Desenvolvimento Web e Design Gráfico.</strong> Transformo ideias em soluções digitais modernas, funcionais e visualmente marcantes, sempre com atenção à experiência do usuário.</p>
+        <p>Minha expertise inclui o desenvolvimento de <strong>sites responsivos</strong>, com interfaces interativas, dinâmicas e otimizadas para desempenho. No campo do design, crio <strong>identidades visuais únicas</strong>, combinando estética, propósito e impacto visual. </p>
+        <p>Tenho também forte atuação com <strong>microinterações</strong> -  animações sutis que enriquecem a navegação e tornam os produtos digitais mais intuitivos e envolventes.. </p>
+        <p> Meu principal objetivo é alinhar criatividade, funcionalidade e inovação, entregando experiências digitais que encantam visualmente e funcionam com excelência.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projetos -->
+  <section id="projetos" class="projetos">
+    <h2>Meus Projetos</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="img/desenvolvimento.png" alt="Projeto Web">
+        <h3>Desenvolvimento Web</h3>
+        <p>Neste projeto, desenvolvi sites totalmente responsivos e modernos, utilizando HTML, CSS e JavaScript. Cada site foi planejado para oferecer uma experiência de usuário fluida e intuitiva, com atenção especial às microinterações e efeitos visuais inspirados no design da Apple. O objetivo é combinar estética e funcionalidade, garantindo que cada página seja rápida, acessível e agradável de navegar.</p>
+      </div>
+      <div class="card">
+        <img src="img/design.jpeg" alt="Design Gráfico">
+        <h3>Design Gráfico</h3>
+        <p>Este projeto foca na criação de peças visuais elegantes e minimalistas, seguindo um estilo clean e futurista. Foram produzidos banners, logotipos e layouts para web, aplicando princípios de tipografia, cores e composição visual que se alinham com tendências modernas de design. Cada peça foi pensada para transmitir profissionalismo e inovação.</p>
+      </div>
+      <div class="card">
+        <img src="img/micro.png" alt="Microinterações">
+        <h3>Microinterações</h3>
+        <p>Neste projeto, explorei animações sutis e interações dinâmicas para melhorar a experiência do usuário. Foram aplicados efeitos de hover, transições suaves, botões com feedback visual e animações em elementos de interface, criando uma sensação de modernidade e interatividade. As microinterações tornam a navegação mais intuitiva e envolvente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vídeo de fundo -->
+  <video autoplay muted loop id="bg-video">
+    <source src="video/videoo.mp4" type="video/mp4">
+  </video>
+
+  <!-- Cadastro e Contato -->
+  <section id="forms" class="forms-container">
+    <!-- Cadastro -->
+    <div class="form-box">
+      <h2>Cadastro</h2>
+      <form id="cadastroForm">
+        <input type="text" placeholder="Nome completo" required>
+        <input type="email" placeholder="E-mail" required>
+        <input type="password" placeholder="Senha" required>
+        <button type="submit">Cadastrar</button>
+      </form>
+      <p id="cadastroMsg"></p>
+    </div>
+
+    <!-- Contato -->
+    <div class="form-box">
+      <h2>Contato</h2>
+      <form id="contatoForm">
+        <input type="text" placeholder="Seu Nome" required>
+        <input type="email" placeholder="Seu Email" required>
+        <textarea placeholder="Sua Mensagem" required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+      <p id="contatoMsg"></p>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="social-links">
+      <a href="https://www.instagram.com/2illzz?igsh=MXZiMmozNXJ6ODJjag%3D%3D&utm_source=qr" target="blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+      </a>
+      <a href="https://www.linkedin.com/in/william-rios-a7251a347/" target="blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png" alt="LinkedIn">
+      </a>
+      <a href="https://github.com/"  target="blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733609.png" alt="GitHub">
+        
+      </a>
+    </div>
+    <p>William Silva © </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
